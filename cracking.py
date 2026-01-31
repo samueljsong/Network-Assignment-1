@@ -28,9 +28,10 @@ class BruteForcer:
 
     def run(self) -> CrackResult:
         tried = 0
-        for tup in itertools.product(self.charset, repeat=self.length):
-            tried += 1
-            candidate = "".join(tup)
-            if self.verifier.verify(candidate):
-                return CrackResult(found=True, password=candidate, tried=tried)
+        for L in range(1, self.length + 1):
+            for tup in itertools.product(self.charset, repeat=L):
+                tried += 1
+                candidate = "".join(tup)
+                if self.verifier.verify(candidate):
+                    return CrackResult(found=True, password=candidate, tried=tried)
         return CrackResult(found=False, password=None, tried=tried)
