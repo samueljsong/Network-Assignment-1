@@ -27,7 +27,6 @@ def main():
     print(sha512_crypt.using(salt=salt).hash(pw))
     print()
 
-    # bcrypt truncates to 72 bytes; pyca/bcrypt enforces this
     pw_bytes = pw.encode("utf-8")
     if len(pw_bytes) > 72:
         pw_bytes = pw_bytes[:72]

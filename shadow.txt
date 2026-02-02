@@ -1,1 +1,1 @@
-alice:$1$salt123$ZdVOrJ9.Q6efUuCNaGYDa/
+alice:$2b$05$24GkQym/epjStgdbGjwbWe73UmL81tiZNHW4ONge.Nn1SF6PZTuNO

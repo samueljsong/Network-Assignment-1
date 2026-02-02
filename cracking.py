@@ -16,10 +16,6 @@ class CrackResult:
 
 
 class BruteForcer:
-    """
-    Exhaustively generates all candidates length N over charset, sequentially, exactly once.
-    Single-threaded by construction.
-    """
 
     def __init__(self, verifier: HashVerifier, charset: str, length: int) -> None:
         self.verifier = verifier

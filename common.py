@@ -15,10 +15,6 @@ class ProtocolError(Exception):
 
 
 class MessageIO:
-    """
-    Length-prefixed JSON messages:
-      [4-byte big-endian length][UTF-8 JSON payload]
-    """
 
     @staticmethod
     def recv_msg(conn: socket.socket) -> Dict[str, Any]:
@@ -113,7 +109,6 @@ class Result:
 
 
 def supported_charset_79() -> str:
-    # 26 lower + 26 upper + 10 digits + 17 symbols = 79
     return (
         "abcdefghijklmnopqrstuvwxyz"
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

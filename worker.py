@@ -20,18 +20,14 @@ class WorkerApp:
         sock.connect((self.controller_host, self.port))
 
         try:
-            # Register
             MessageIO.send_msg(sock, {"type": "REGISTER", "v": PROTOCOL_VERSION})
 
-            # Receive job
             job_msg = MessageIO.recv_msg(sock)
             job = Job.from_dict(job_msg)
 
-            # Build verifier (supports bcrypt/yescrypt/sha*/md5 depending on environment)
             algo = detect_algorithm_name(job.full_hash)
             verifier = build_verifier(job.full_hash)
 
-            # Crack single-threaded
             t0 = time.perf_counter()
             brute = BruteForcer(verifier=verifier, charset=job.charset, length=job.length)
             crack_res = brute.run()
@@ -40,7 +36,6 @@ class WorkerApp:
             compute_time = t1 - t0
             result = Result(found=crack_res.found, password=crack_res.password, compute_time=compute_time)
 
-            # Send result
             MessageIO.send_msg(sock, result.to_dict())
             return 0
 

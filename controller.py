@@ -86,7 +86,7 @@ class ControllerApp:
             # Build and send job (no partitioning; full space)
             job = Job(
                 full_hash=entry.full_hash,
-                length=1,
+                length=8,
                 charset=supported_charset_79(),
             )
 

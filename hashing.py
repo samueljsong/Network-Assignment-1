@@ -68,22 +68,18 @@ def _passlib_has_scheme(name: str) -> bool:
 def build_verifier(full_hash: str) -> HashVerifier:
     algo = detect_algorithm_name(full_hash)
 
-    # Prefer passlib when it supports the needed algorithm
     if PASSLIB_AVAILABLE:
-        # Only include schemes that exist in THIS install of passlib
+
         candidates = ["bcrypt", "sha512_crypt", "sha256_crypt", "md5_crypt", "yescrypt"]
         schemes = [s for s in candidates if _passlib_has_scheme(s)]
 
-        # If passlib supports the algorithm (or it's one of the classic ones), use it
         if algo in schemes or algo in ("md5_crypt", "sha256_crypt", "sha512_crypt", "bcrypt"):
             ctx = CryptContext(schemes=schemes, deprecated="auto")
             return PasslibVerifier(ctx=ctx, full_hash=full_hash)
 
-        # If the hash is yescrypt but passlib doesn't support it, fall back to system crypt
         if algo == "yescrypt" and CRYPT_AVAILABLE:
             return CryptVerifier(full_hash=full_hash)
 
-    # No passlib or passlib can't help — try system crypt
     if CRYPT_AVAILABLE:
         return CryptVerifier(full_hash=full_hash)
 

@@ -1,21 +1,15 @@
-python3 -m venv venv
-source venv/bin/activate
-pip install passlib bcrypt
+PASSWORDS (Passwords are all abc), replace the password in shadow.txt
+MD5
+$1$BJRFpf63$C/P21/z/Hcs5XAilDRon01
 
-python3 worker.py -c <controller_ip> -p 9000
+bcrypt
+$2b$05$24GkQym/epjStgdbGjwbWe73UmL81tiZNHW4ONge.Nn1SF6PZTuNO
 
+SHA-256
+$5$CH.Ps3Ft6UlwNspf$uZm51CsNVX2tLcEUHiQEbyGxpilUIihR2.LE3X97XfA
 
-python3 controller.py -f ./shadow_copy.txt -u <username> -p 9000
+SHA-512
+$6$2.0YP8kzwqhoUP80$7BS4ZuMd6dWGSTLlXl4Wh2NT1Z8aWxj9RPhehrL/YR2m785cY8NJVqbH549JR6Zl5R1TOLc7RnVKcwQjbwvpB1
 
-
-MD5 ($1$):
-$1$salt123$ZdVOrJ9.Q6efUuCNaGYDa/
-
-SHA256 ($5$):
-$5$rounds=535000$salt123$LOIUI9bc6cTIldinJYhMxxKTfNLpLzysOf6PFyaHMf9
-
-SHA512 ($6$):
-$6$rounds=656000$salt123$LhyCEMUBsvI/QXFBOfWCEzC46UFRWn2nDeATPgM7LlX.qt/vHCshbFu3oouAFrV6Bcddu6bewoi/s1R0y2YwD1
-
-bcrypt ($2b$):
-$2b$10$mwN0vZ0gEgwtUNcT5vEo1epoD7beMGW.WZLdWmyiUQx2P7pOlo3kW
+yescrypt
+$y$j9T$HmsV4a5JXiT7JrVgJeqy3.$kSiB1fYfH7aeTJPxH/XOeGLfjP2riLyUEhCZvRB2VX3
